@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{FC773FD3-DA86-4ECB-82BC-3D3FD82E55BF}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>TrabalhoN1</RootNamespace>
+    <AssemblyName>TrabalhoN1</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+	<ItemGroup>
+		<!-- Models -->
+		<Compile Include="Models\Aluno.cs" />
+		<Compile Include="Models\Disciplina.cs" />
+		<Compile Include="Models\Matricula.cs" />
+
+		<!-- DataStructures -->
+		<Compile Include="DataStructures\No.cs" />
+		<Compile Include="DataStructures\ListaEncadeada.cs" />
+
+		<!-- Controllers -->
+		<Compile Include="Controllers\CadastroController.cs" />
+		<Compile Include="Controllers\ConsultaController.cs" />
+		<Compile Include="Controllers\SistemaController.cs" />
+
+		<!-- Services -->
+		<Compile Include="Services\AlunoService.cs" />
+		<Compile Include="Services\ArquivoService.cs" />
+		<Compile Include="Services\DisciplinaService.cs" />
+		<Compile Include="Services\MatriculaService.cs" />
+		<Compile Include="Services\SistemaRepository.cs" />
+
+		<!-- Views -->
+		<Compile Include="Views\ConsoleView.cs" />
+		<Compile Include="Views\MenuView.cs" />
+
+		<!-- Program -->
+		<Compile Include="Program.cs" />
+
+		<!-- Assembly -->
+		<Compile Include="Properties\AssemblyInfo.cs" />
+	</ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
